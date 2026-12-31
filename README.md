@@ -32,7 +32,7 @@ Every push to `main` builds the app on GitHub. The whole game is inside the app,
 - **Fire TV Stick:**
   1. Install the free **Downloader** app.
   2. Settings › My Fire TV › Developer options › Install unknown apps: turn on Downloader.
-  3. In Downloader, type the APK link above (or a short code made for it at go.aftvnews.com).
+  3. In Downloader, type the code **9920082** (or the APK link above).
 
 **Web version** (if GitHub Pages is on): https://amo-said.github.io/skyhoof/
 
