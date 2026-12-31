@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launch_bg">#8FD3FF</color>
+    <!-- Full screen, no title bar; sky colour with the banner while the game loads -->
+    <style name="AppTheme" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="android:windowBackground">@drawable/launch_bg</item>
+    </style>
+</resources>

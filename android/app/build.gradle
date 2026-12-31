@@ -1,0 +1,37 @@
+apply plugin: 'com.android.application'
+
+// Signing key and build number come from the GitHub build (see .github/workflows/build.yml)
+def shKeystore = System.getenv("SH_KEYSTORE_FILE")
+def shVersionCode = Integer.parseInt(System.getenv("SH_VERSION_CODE") ?: "1")
+
+android {
+    namespace = "io.github.amosaid.skyhoof"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId = "io.github.amosaid.skyhoof"
+        minSdk = rootProject.ext.minSdkVersion
+        targetSdk = rootProject.ext.targetSdkVersion
+        versionCode = shVersionCode
+        versionName = "1.0." + shVersionCode
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    if (shKeystore) {
+        signingConfigs {
+            release {
+                storeFile = file(shKeystore)
+                storePassword = System.getenv("SH_KEYSTORE_PASSWORD")
+                keyAlias = "skyhoof"
+                keyPassword = System.getenv("SH_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig = shKeystore ? signingConfigs.release : signingConfigs.debug
+            minifyEnabled = false
+        }
+    }
+}

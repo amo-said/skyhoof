@@ -1,0 +1,6 @@
+ext {
+    // Android 5.1+: covers every Fire TV Stick (Fire OS 5 and newer) and Android TV
+    minSdkVersion = 22
+    compileSdkVersion = 37
+    targetSdkVersion = 37
+}

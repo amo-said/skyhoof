@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.claude/
+*.log
+
+# Built web game copied into the Android app by the GitHub build
+android/app/src/main/assets/www/
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+
+# Android signing key: never commit
+android-signing/
+*.jks
+*.keystore
